@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Ink & Ether — A Writer's Space</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="nav-logo">INK & ETHER</div>
+  <div class="nav-links">
+    <a href="#articles">Articles</a>
+    <a href="editor.html" class="nav-write-btn">✍ Write</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img class="hero-bg-img" src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1600&q=80&auto=format&fit=crop" alt="Writing background" onerror="this.style.display='none'">
+    <div class="hero-blur-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="quote-horizontal">
+      <div class="quote-mark">"</div>
+      <div class="quote-body">
+        <p class="quote-text">There is no greater agony than bearing an untold story inside you.</p>
+        <span class="quote-author">— Maya Angelou</span>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll to read</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES SECTION -->
+<section class="articles-section" id="articles">
+  <div class="section-header">
+    <h2>Published Works</h2>
+    <p class="section-sub">Words poured from mind to page</p>
+  </div>
+
+  <!-- TOPIC FILTERS -->
+  <div class="topic-filters" id="topicFilters">
+    <button class="filter-btn active" data-topic="all">All</button>
+  </div>
+
+  <!-- SORT OPTIONS -->
+  <div class="sort-bar">
+    <span>Sort by:</span>
+    <button class="sort-btn active" onclick="sortArticles('date')">Latest</button>
+    <button class="sort-btn" onclick="sortArticles('title')">Title A–Z</button>
+    <button class="sort-btn" onclick="sortArticles('likes')">Most Liked</button>
+  </div>
+
+  <!-- ARTICLES GRID -->
+  <div class="articles-grid" id="articlesGrid">
+    <div class="no-articles" id="noArticles">
+      <div class="no-articles-icon">✍</div>
+      <h3>No articles yet</h3>
+      <p>Your first article is waiting to be written.</p>
+      <a href="editor.html" class="btn-primary">Write your first article</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>Ink & Ether — Where words find their home</p>
+  <p class="footer-sub">Built with words and wonder</p>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

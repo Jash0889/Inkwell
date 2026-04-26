@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading — Ink & Ether</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/reader.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="reader-body">
+
+<!-- READING PROGRESS BAR -->
+<div class="reading-progress" id="readingProgress"></div>
+
+<!-- READER CONTROLS (floating) -->
+<div class="reader-controls" id="readerControls">
+  <button class="reader-ctrl-btn" onclick="history.back()" title="Back">←</button>
+  <button class="reader-ctrl-btn" onclick="toggleFullscreen()" title="Fullscreen" id="fsBtn">⛶</button>
+  <button class="reader-ctrl-btn" onclick="toggleDarkReader()" title="Dark Mode" id="darkBtn">🌙</button>
+  <button class="reader-ctrl-btn" onclick="showFontPanel()" title="Font Size">Aa</button>
+  <button class="reader-ctrl-btn" onclick="shareArticle()" title="Share">↗</button>
+  <button class="reader-ctrl-btn" onclick="printArticle()" title="Print">🖨</button>
+  <button class="reader-ctrl-btn" id="editBtn" title="Edit Article" style="display:none" onclick="editCurrentArticle()">✏️</button>
+</div>
+
+<!-- FONT PANEL -->
+<div class="font-panel" id="fontPanel" style="display:none">
+  <label>Font Size</label>
+  <input type="range" min="14" max="28" value="18" id="fontSizeSlider" oninput="changeFontSize(this.value)">
+  <span id="fontSizeVal">18px</span>
+  <label>Line Height</label>
+  <input type="range" min="1.4" max="2.2" step="0.1" value="1.8" id="lineHeightSlider" oninput="changeLineHeight(this.value)">
+  <label>Width</label>
+  <input type="range" min="480" max="900" value="680" id="widthSlider" oninput="changeWidth(this.value)">
+  <label>Font</label>
+  <div class="font-options">
+    <button onclick="setFont('cormorant')" class="font-opt active">Cormorant</button>
+    <button onclick="setFont('playfair')" class="font-opt">Playfair</button>
+    <button onclick="setFont('mono')" class="font-opt">Mono</button>
+    <button onclick="setFont('serif')" class="font-opt">Georgia</button>
+  </div>
+</div>
+
+<!-- ARTICLE AREA -->
+<article class="article-wrapper" id="articleWrapper">
+
+  <header class="article-header" id="articleHeader">
+    <div class="article-cover" id="articleCover" style="display:none">
+      <img id="coverImg" src="" alt="">
+    </div>
+    <div class="article-meta-top">
+      <div class="article-topics" id="articleTopicsDisplay"></div>
+      <span class="article-mood" id="articleMoodDisplay"></span>
+    </div>
+    <h1 class="article-title" id="articleTitle"></h1>
+    <p class="article-subtitle" id="articleSubtitle"></p>
+    <div class="article-info">
+      <span class="article-date" id="articleDate"></span>
+      <span class="dot-sep">·</span>
+      <span class="article-readtime" id="articleReadTime"></span>
+    </div>
+  </header>
+
+  <div class="article-body" id="articleBody"></div>
+
+  <footer class="article-footer">
+    <div class="article-end-line">— End —</div>
+
+    <!-- LIKES -->
+    <div class="reaction-section">
+      <button class="like-btn" id="likeBtn" onclick="toggleLike()">
+        <span class="like-heart" id="likeHeart">♡</span>
+        <span class="like-count" id="likeCount">0</span>
+        <span>likes</span>
+      </button>
+      <p class="like-note">Did this resonate with you?</p>
+    </div>
+
+    <!-- SHARE -->
+    <div class="share-section">
+      <p>Share this piece:</p>
+      <div class="share-btns">
+        <button class="share-btn" onclick="copyLink()">🔗 Copy Link</button>
+        <button class="share-btn" onclick="shareTwitter()">𝕏 Twitter</button>
+        <button class="share-btn" onclick="shareWhatsApp()">WhatsApp</button>
+      </div>
+    </div>
+
+    <!-- COMMENTS -->
+    <div class="comments-section" id="commentsSection">
+      <h3 class="comments-title">Thoughts & Reflections</h3>
+      <div class="comment-form">
+        <input type="text" id="commenterName" placeholder="Your name" class="comment-name-input">
+        <textarea id="commentText" placeholder="What did this stir in you?" class="comment-textarea" rows="4"></textarea>
+        <button class="btn-primary" onclick="submitComment()">Leave a thought</button>
+      </div>
+      <div class="comments-list" id="commentsList">
+        <p class="no-comments">Be the first to leave a thought.</p>
+      </div>
+    </div>
+
+    <!-- MORE ARTICLES -->
+    <div class="more-articles" id="moreArticles">
+      <h3>More to read</h3>
+      <div class="more-articles-grid" id="moreArticlesGrid"></div>
+    </div>
+  </footer>
+
+</article>
+
+<script src="js/storage.js"></script>
+<script src="js/reader.js"></script>
+</body>
+</html>

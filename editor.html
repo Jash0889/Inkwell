@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor — Ink & Ether</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/editor.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="editor-body">
+
+<div class="editor-shell">
+
+  <!-- EDITOR TOPBAR -->
+  <div class="editor-topbar">
+    <a href="index.html" class="back-btn">← Back</a>
+    <div class="editor-topbar-center">
+      <span class="autosave-status" id="autosaveStatus">Draft saved</span>
+    </div>
+    <div class="editor-topbar-right">
+      <button class="btn-secondary" onclick="previewArticle()">👁 Preview</button>
+      <button class="btn-primary" onclick="publishArticle()">Publish →</button>
+    </div>
+  </div>
+
+  <!-- MAIN EDITOR AREA -->
+  <div class="editor-main">
+
+    <!-- META PANEL -->
+    <div class="meta-panel" id="metaPanel">
+      <div class="meta-field">
+        <label>Article Title</label>
+        <input type="text" id="articleTitle" placeholder="Give your story a name..." class="title-input" maxlength="120">
+        <span class="char-count" id="titleCount">0/120</span>
+      </div>
+      <div class="meta-field">
+        <label>Subtitle / Tagline</label>
+        <input type="text" id="articleSubtitle" placeholder="A brief line that draws readers in..." class="subtitle-input">
+      </div>
+      <div class="meta-field">
+        <label>Cover Image URL <span class="optional">(optional)</span></label>
+        <input type="text" id="coverImage" placeholder="https://..." class="subtitle-input" oninput="previewCover(this.value)">
+        <div class="cover-preview" id="coverPreview" style="display:none">
+          <img id="coverPreviewImg" src="" alt="cover">
+          <button onclick="clearCover()" class="clear-cover">✕</button>
+        </div>
+      </div>
+      <div class="meta-field">
+        <label>Topics <span class="optional">(comma separated)</span></label>
+        <input type="text" id="articleTopics" placeholder="e.g. Science, Philosophy, Life..." class="subtitle-input">
+        <div class="topic-tags-preview" id="topicTagsPreview"></div>
+      </div>
+      <div class="meta-field">
+        <label>Reading Mood</label>
+        <div class="mood-options">
+          <button class="mood-btn active" data-mood="reflective">🌙 Reflective</button>
+          <button class="mood-btn" data-mood="energetic">⚡ Energetic</button>
+          <button class="mood-btn" data-mood="curious">🔭 Curious</button>
+          <button class="mood-btn" data-mood="poetic">🌿 Poetic</button>
+          <button class="mood-btn" data-mood="analytical">🔬 Analytical</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="editor-toolbar" id="editorToolbar">
+      <div class="toolbar-group">
+        <button class="tool-btn" onclick="execCmd('bold')" title="Bold (Ctrl+B)"><b>B</b></button>
+        <button class="tool-btn" onclick="execCmd('italic')" title="Italic (Ctrl+I)"><i>I</i></button>
+        <button class="tool-btn" onclick="execCmd('underline')" title="Underline (Ctrl+U)"><u>U</u></button>
+        <button class="tool-btn" onclick="execCmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <button class="tool-btn" onclick="formatHeading('h1')" title="Heading 1">H1</button>
+        <button class="tool-btn" onclick="formatHeading('h2')" title="Heading 2">H2</button>
+        <button class="tool-btn" onclick="formatHeading('h3')" title="Heading 3">H3</button>
+        <button class="tool-btn" onclick="formatHeading('p')" title="Paragraph">¶</button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <button class="tool-btn" onclick="execCmd('insertUnorderedList')" title="Bullet List">• List</button>
+        <button class="tool-btn" onclick="execCmd('insertOrderedList')" title="Numbered List">1. List</button>
+        <button class="tool-btn" onclick="insertBlockquote()" title="Blockquote">" Quote</button>
+        <button class="tool-btn" onclick="insertCode()" title="Code Block">&lt;/&gt;</button>
+        <button class="tool-btn" onclick="insertDivider()" title="Horizontal Rule">— —</button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <button class="tool-btn" onclick="execCmd('justifyLeft')" title="Align Left">⬤ Left</button>
+        <button class="tool-btn" onclick="execCmd('justifyCenter')" title="Center">⬤ Center</button>
+        <button class="tool-btn" onclick="execCmd('justifyRight')" title="Right">⬤ Right</button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <button class="tool-btn" onclick="insertLink()" title="Insert Link">🔗</button>
+        <button class="tool-btn" onclick="insertImage()" title="Insert Image">🖼</button>
+        <button class="tool-btn" onclick="insertDropCap()" title="Drop Cap">Ꝏ</button>
+        <button class="tool-btn" onclick="insertCallout()" title="Callout Box">📌</button>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <select class="tool-select" onchange="changeFontSize(this.value)" title="Font Size">
+          <option value="">Size</option>
+          <option value="1">Small</option>
+          <option value="3">Normal</option>
+          <option value="5">Large</option>
+          <option value="7">Huge</option>
+        </select>
+        <select class="tool-select" onchange="changeTextColor(this.value)" title="Text Color">
+          <option value="">Color</option>
+          <option value="#F0E6D3">Parchment</option>
+          <option value="#C9A96E">Gold</option>
+          <option value="#8B9EB7">Steel Blue</option>
+          <option value="#B5838D">Rose</option>
+          <option value="#6B8F71">Sage</option>
+        </select>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-group">
+        <button class="tool-btn" onclick="execCmd('undo')" title="Undo">↩</button>
+        <button class="tool-btn" onclick="execCmd('redo')" title="Redo">↪</button>
+      </div>
+      <div class="toolbar-group toolbar-right">
+        <button class="tool-btn focus-btn" onclick="toggleFocusMode()" title="Focus Mode" id="focusModeBtn">🎯 Focus</button>
+        <button class="tool-btn" onclick="toggleDarkMode()" title="Toggle Theme" id="themeBtn">🌙</button>
+        <span class="word-count" id="wordCount">0 words</span>
+        <span class="read-time" id="readTime">~0 min read</span>
+      </div>
+    </div>
+
+    <!-- WRITING AREA -->
+    <div class="editor-canvas" id="editorCanvas">
+      <div
+        class="editor-content"
+        id="editorContent"
+        contenteditable="true"
+        data-placeholder="Begin your story here... let the words flow freely."
+      ></div>
+    </div>
+
+  </div>
+
+  <!-- DRAFTS SIDEBAR -->
+  <div class="drafts-sidebar" id="draftsSidebar">
+    <div class="drafts-header">
+      <h3>Drafts</h3>
+      <button onclick="toggleDrafts()" class="close-drafts">✕</button>
+    </div>
+    <div class="drafts-list" id="draftsList"></div>
+    <button class="btn-secondary new-draft-btn" onclick="newDraft()">+ New Draft</button>
+  </div>
+  <button class="drafts-toggle-btn" onclick="toggleDrafts()" title="Open Drafts">📄 Drafts</button>
+
+</div>
+
+<!-- PUBLISH MODAL -->
+<div class="modal-overlay" id="publishModal" style="display:none">
+  <div class="modal">
+    <h2>Ready to publish?</h2>
+    <p>Your article will be saved and appear on the homepage.</p>
+    <div class="modal-meta">
+      <p><strong>Title:</strong> <span id="modalTitle"></span></p>
+      <p><strong>Topics:</strong> <span id="modalTopics"></span></p>
+      <p><strong>Words:</strong> <span id="modalWords"></span></p>
+      <p><strong>Read time:</strong> <span id="modalReadTime"></span></p>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Back to editing</button>
+      <button class="btn-primary" onclick="confirmPublish()">Publish Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- PREVIEW OVERLAY -->
+<div class="preview-overlay" id="previewOverlay" style="display:none">
+  <div class="preview-topbar">
+    <span>Preview Mode</span>
+    <button onclick="closePreview()">✕ Close</button>
+  </div>
+  <div class="preview-content" id="previewContent"></div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>
